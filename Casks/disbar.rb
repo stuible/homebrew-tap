@@ -1,6 +1,6 @@
 cask "disbar" do
-  version "1.2.0"
-  sha256 "2bf90c11b8e0842fd47a5286f77151e75878d0efc62dc8d19ee7057af96a8c78"
+  version "1.3.0"
+  sha256 "3bacc888c9d85954ea375050c480b1d4e6d009836fb8dcef2540a0bbb78314fa"
 
   url "https://github.com/stuible/disbar/releases/download/v#{version}/Disbar-#{version}.zip"
   name "Disbar"
@@ -9,6 +9,8 @@ cask "disbar" do
 
   depends_on macos: ">= :tahoe"
   depends_on arch: :arm64
+
+  auto_updates true
 
   app "Disbar.app"
 
