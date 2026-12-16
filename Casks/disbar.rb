@@ -1,6 +1,6 @@
 cask "disbar" do
-  version "1.3.3"
-  sha256 "ad4a1789c81d0d6c2971dac4e3cc54291b27463047765641339c439a3faf1e5f"
+  version "1.3.4"
+  sha256 "83ea956b0ee39f615d610e9ec63cf572e59ddf6f8612fb02d43de3c968cbda1c"
 
   url "https://github.com/stuible/disbar/releases/download/v#{version}/Disbar-#{version}.zip"
   name "Disbar"
@@ -14,7 +14,21 @@ cask "disbar" do
 
   app "Disbar.app"
 
-  uninstall quit: "com.stuible.Disbar"
+  # Older binaries would launch the GUI and wait forever on --restore.
+  if version.to_s == "1.3.3"
+    uninstall quit: "com.stuible.Disbar"
+  else
+    uninstall quit:   "com.stuible.Disbar",
+              script: {
+                # Launch through LaunchServices so macOS checks Disbar's own Full Disk Access, not
+                # the terminal's. If the restore still fails, uninstall anyway; the saved originals
+                # are kept for a reinstall's in-app Uninstall.
+                executable:   "/usr/bin/open",
+                args:         ["-W", "-n", "-a", "#{appdir}/Disbar.app", "--args", "--restore"],
+                sudo:         false,
+                must_succeed: false,
+              }
+  end
 
   zap trash: [
     "~/Library/Preferences/com.stuible.Disbar.plist",
