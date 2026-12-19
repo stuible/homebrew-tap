@@ -1,6 +1,6 @@
 cask "disbar" do
-  version "1.4.1"
-  sha256 "8a530ddaa6a6eb45771d3761f87bda4a56dd588f0ff67ac905b51d203d6d86e1"
+  version "1.5.0"
+  sha256 "42518fc2cbda570d2b704c1aa0c00602453373565fd724679d3f6f3b75081f64"
 
   url "https://github.com/stuible/disbar/releases/download/v#{version}/Disbar-#{version}.zip"
   name "Disbar"
@@ -20,7 +20,7 @@ cask "disbar" do
   else
     uninstall quit:   "com.stuible.Disbar",
               script: {
-                # Launch through LaunchServices so macOS checks Disbar's own Full Disk Access, not
+                # Launch through LaunchServices so macOS checks Disbar's own file access, not
                 # the terminal's. If the restore still fails, uninstall anyway; the saved originals
                 # are kept for a reinstall's in-app Uninstall.
                 executable:   "/usr/bin/open",
